@@ -1,4 +1,5 @@
 import time
+import os
 import bcrypt
 from typing import Optional
 from fastapi import FastAPI, Depends, HTTPException, Header
@@ -28,9 +29,11 @@ def get_current_user_email(x_user_email: Optional[str] = Header(default=None)) -
 
 app = FastAPI(title="Relay LLM Gateway", version="1.0.0")
 
+allowed_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=[origin.strip() for origin in allowed_origins],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
