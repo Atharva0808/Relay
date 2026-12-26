@@ -1,0 +1,381 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-figtree);
+  --font-mono: var(--font-jetbrains);
+}
+
+@theme {
+  --color-paper: #09090c;
+  --color-paper-2: #101016;
+  --color-surface: #15151d;
+  --color-surface-2: #1c1c27;
+  --color-ink: #f5f2ea;
+  --color-ink-2: #a7a3b6;
+  --color-ink-3: #6c687c;
+  --color-line: #232330;
+  --color-line-2: #343446;
+  --color-tomato: #ff5b3a;
+  --color-tomato-deep: #b52d12;
+  --color-sun: #ffc53d;
+  --color-sun-deep: #b87c05;
+  --color-leaf: #25b877;
+  --color-leaf-deep: #12784a;
+  --color-sky: #4793ff;
+  --color-sky-deep: #1d5ab5;
+  --color-bubble: #ff9ebb;
+}
+
+html {
+  background: var(--color-paper);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-sun);
+  color: #09090c;
+}
+
+/* ---------- Custom dark scrollbars ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #323244 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2e2e3f;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #45455c;
+  background-clip: content-box;
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-optical-sizing: auto;
+}
+
+/* ---------- Tactile buttons (keycap style) ---------- */
+.btn {
+  --b: var(--color-tomato);
+  --lip: var(--color-tomato-deep);
+  --fg: #fff;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  padding: 0.92rem 1.35rem;
+  border-radius: 12px;
+  color: var(--fg);
+  background: var(--b);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -2px 0 rgb(0 0 0 / 0.14),
+    0 4px 0 var(--lip),
+    0 12px 22px -10px rgb(0 0 0 / 0.75);
+  transform: translateY(0);
+  transition:
+    transform 130ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 130ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 150ms ease;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  white-space: nowrap;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.34),
+    inset 0 -2px 0 rgb(0 0 0 / 0.14),
+    0 5px 0 var(--lip),
+    0 16px 24px -10px rgb(0 0 0 / 0.8);
+}
+.btn:active {
+  transform: translateY(4px);
+  transition-duration: 55ms;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 0 2px 3px rgb(0 0 0 / 0.2),
+    0 0 0 var(--lip),
+    0 2px 4px -2px rgb(0 0 0 / 0.7);
+}
+.btn:focus-visible {
+  outline: 2.5px solid var(--color-sun);
+  outline-offset: 4px;
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: translateY(2px);
+  filter: saturate(0.5);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 2px 0 var(--lip);
+}
+.btn .arrow {
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.btn:hover .arrow {
+  transform: translateX(3px);
+}
+
+.btn-sun {
+  --b: var(--color-sun);
+  --lip: var(--color-sun-deep);
+  --fg: #110f18;
+}
+.btn-leaf {
+  --b: var(--color-leaf);
+  --lip: var(--color-leaf-deep);
+  --fg: #061810;
+}
+.btn-ink {
+  --b: #f5f2ea;
+  --lip: #9e998b;
+  --fg: #09090c;
+}
+.btn-paper {
+  --b: var(--color-surface-2);
+  --lip: #040406;
+  --fg: var(--color-ink);
+  box-shadow:
+    inset 0 0 0 1.5px var(--color-line-2),
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 4px 0 #040406,
+    0 10px 18px -10px rgb(0 0 0 / 0.85);
+}
+.btn-paper:hover {
+  --b: #232331;
+  box-shadow:
+    inset 0 0 0 1.5px #45455c,
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 5px 0 #040406,
+    0 14px 20px -10px rgb(0 0 0 / 0.9);
+}
+.btn-paper:active {
+  box-shadow:
+    inset 0 0 0 1.5px var(--color-line-2),
+    0 0 0 #040406;
+}
+.btn-sm {
+  padding: 0.62rem 0.95rem;
+  font-size: 0.85rem;
+  border-radius: 10px;
+}
+.btn-block {
+  width: 100%;
+}
+
+/* ---------- Tactile card ---------- */
+.card-tactile {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-line-2);
+  border-radius: 18px;
+  box-shadow: 0 5px 0 #030305;
+}
+
+/* ---------- Form fields ---------- */
+.field {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-line-2);
+  border-radius: 10px;
+  padding: 0.82rem 0.95rem;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+.field::placeholder {
+  color: var(--color-ink-3);
+}
+.field:hover {
+  border-color: #484860;
+}
+.field:focus {
+  outline: none;
+  background: #181822;
+  border-color: var(--color-sun);
+  box-shadow: 0 0 0 4px rgb(255 197 61 / 0.16);
+}
+
+.label {
+  display: block;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-2);
+  margin-bottom: 0.45rem;
+}
+
+/* ---------- Switch ---------- */
+.switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  border: 1.5px solid var(--color-line-2);
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  box-shadow: 0 2px 0 #040406;
+  transition: transform 210ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.switch[aria-checked="true"] {
+  background: var(--color-leaf);
+  border-color: var(--color-leaf);
+}
+.switch[aria-checked="true"]::after {
+  background: #061810;
+  transform: translateX(20px);
+}
+.switch:focus-visible {
+  outline: 2.5px solid var(--color-sun);
+  outline-offset: 3px;
+}
+
+/* ---------- Map texture ---------- */
+.map-grid {
+  background-color: #111118;
+  background-image: radial-gradient(rgb(245 242 234 / 0.11) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* ---------- Highlight bar under word ---------- */
+.hl {
+  position: relative;
+  isolation: isolate;
+  white-space: nowrap;
+}
+.hl::before {
+  content: "";
+  position: absolute;
+  left: -0.02em;
+  right: -0.02em;
+  bottom: 0.04em;
+  height: 0.16em;
+  background: var(--color-sun);
+  border-radius: 3px;
+  z-index: -1;
+  transform-origin: left center;
+  animation: draw 650ms 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ---------- Motion ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes blink {
+  0%,
+  60%,
+  100% {
+    opacity: 1;
+  }
+  70%,
+  90% {
+    opacity: 0.25;
+  }
+}
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.rise {
+  animation: rise 620ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.blink {
+  animation: blink 2.4s ease-in-out infinite;
+}
+.hop span {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: hop 900ms ease-in-out infinite;
+}
+.hop span:nth-child(2) {
+  animation-delay: 120ms;
+}
+.hop span:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+  .packet {
+    display: none;
+  }
+}

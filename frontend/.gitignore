@@ -1,0 +1,13 @@
+@"
+.env
+.env.local
+backend/.env
+frontend/.env.local
+venv/
+backend/venv/
+__pycache__/
+*.pyc
+node_modules/
+.next/
+out/
+"@ | Out-File -Encoding utf8 .gitignore
